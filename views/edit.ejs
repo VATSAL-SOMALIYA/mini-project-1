@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    />
+
+    <title>Edit Post</title>
+
+    <link
+        href="/stylesheets/output.css"
+        rel="stylesheet"
+    />
+</head>
+
+<body class="bg-gradient-to-br from-blue-100 via-white to-indigo-100 min-h-screen flex items-center justify-center">
+
+    <div class="w-full max-w-2xl bg-white rounded-2xl shadow-2xl p-8">
+
+        <!-- Heading -->
+        <div class="mb-8 text-center">
+
+            <h1 class="text-3xl font-bold text-gray-800">
+                Edit Post
+            </h1>
+
+            <p class="text-gray-500 mt-2">
+                Update your post content
+            </p>
+
+        </div>
+
+
+        <!-- Edit Form -->
+        <form
+            action="/update/<%= post._id %>"
+            method="POST"
+            class="flex flex-col gap-6"
+        >
+
+            <!-- Textarea -->
+            <textarea
+                name="content"
+                rows="8"
+                class="border border-gray-300 rounded-2xl p-5 resize-none focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-700"
+            ><%= post.content %></textarea>
+
+
+            <!-- Buttons -->
+            <div class="flex items-center justify-between">
+
+                <a
+                    href="/profile"
+                    class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-6 py-3 rounded-xl transition font-medium"
+                >
+                    Cancel
+                </a>
+
+                <button
+                    type="submit"
+                    class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl transition font-semibold shadow-md hover:shadow-lg"
+                >
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

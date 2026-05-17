@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    />
+
+    <title>Profile</title>
+
+    <link
+        href="/stylesheets/output.css"
+        rel="stylesheet"
+    />
+</head>
+
+<body class="bg-gradient-to-br from-blue-100 via-white to-indigo-100 min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md px-8 py-4 flex items-center justify-between">
+
+        <h1 class="text-2xl font-bold text-blue-600">
+            SocialApp
+        </h1>
+
+        <div class="flex items-center gap-4">
+
+            <span class="text-gray-700 font-medium">
+                <%= user.username %>
+            </span>
+
+            <a
+                href="/logout"
+                class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition"
+            >
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <div class="max-w-4xl mx-auto mt-10 px-4">
+
+        <!-- Profile Card -->
+        <div class="bg-white rounded-2xl shadow-xl p-8 mb-10">
+
+            <div class="flex items-center gap-6">
+
+                <div class="w-24 h-24 rounded-full bg-blue-500 flex items-center justify-center text-white text-4xl font-bold">
+
+                    <%= user.username.charAt(0).toUpperCase() %>
+
+                </div>
+
+                <div>
+
+                    <h2 class="text-3xl font-bold text-gray-800">
+                        <%= user.username %>
+                    </h2>
+
+                    <p class="text-gray-500 mt-1">
+                        Welcome back 👋
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Create Post -->
+        <div class="bg-white rounded-2xl shadow-xl p-6 mb-10">
+
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">
+                Create Post
+            </h2>
+
+            <form
+                action="/create-post"
+                method="POST"
+                class="flex flex-col gap-4"
+            >
+
+                <textarea
+                    name="content"
+                    placeholder="What's on your mind?"
+                    class="border border-gray-300 rounded-xl p-4 resize-none focus:outline-none focus:ring-2 focus:ring-blue-400"
+                    rows="4"
+                ></textarea>
+
+                <button
+                    class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl transition"
+                    type="submit"
+                >
+                    Post
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- Posts -->
+        <div class="flex flex-col gap-6">
+
+            <% posts.forEach(post => { %>
+
+                <div class="bg-white rounded-2xl shadow-lg p-6">
+
+                    <!-- User Info -->
+                    <div class="flex items-center justify-between mb-4">
+
+                        <div class="flex items-center gap-3">
+
+                            <div class="w-12 h-12 rounded-full bg-blue-500 flex items-center justify-center text-white font-bold">
+
+                                <%= post.user.username.charAt(0).toUpperCase() %>
+
+                            </div>
+
+                            <div>
+
+                                <h3 class="font-bold text-gray-800">
+                                    <%= post.user.username %>
+                                </h3>
+
+                                <p class="text-sm text-gray-500">
+                                    Posted just now
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Post Content -->
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        <%= post.content %>
+                    </p>
+
+
+                    <!-- Actions -->
+                    <div class="flex items-center gap-6">
+
+                        <%
+                            const liked = post.likes.some(
+                                like => like.toString() === user.userid
+                            );
+                        %>
+
+                        <!-- Like / Unlike -->
+                        <a
+                            href="/like/<%= post._id %>"
+                            class="
+                                font-medium transition
+                                <%= liked
+                                    ? 'text-red-600 hover:text-red-800'
+                                    : 'text-blue-600 hover:text-blue-800'
+                                %>
+                            "
+                        >
+
+                            <%= liked ? '❤️ Unlike' : '👍 Like' %>
+
+                        </a>
+
+                        <!-- Edit -->
+                        <% if(post.user._id.toString() === user.userid) { %>
+
+                            <a
+                                href="/edit/<%= post._id %>"
+                                class="text-yellow-600 hover:text-yellow-800 font-medium transition"
+                            >
+                                ✏️ Edit
+                            </a>
+
+                        <% } %>
+
+                    </div>
+
+
+                    <!-- Likes Count -->
+                    <div class="mt-4 text-sm text-gray-500">
+
+                        <%= post.likes.length %>
+                        <%= post.likes.length === 1 ? 'like' : 'likes' %>
+
+                    </div>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
